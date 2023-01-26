@@ -23,6 +23,9 @@ Mechanism:
   * dimcat
   * ms3
   * data_reports
+* the image should be static, i.e. it does not have to pull things when it's being exectued
+  * before compiling the new image, the action would pull the Jupytext notebooks (.py or .md) from data_reports and convert them to .ipynb using the [jupytext command](https://jupytext.readthedocs.io/en/latest/using-cli.html) before we copy them into the container.
+  * every new version of the Dockerfile is fixed to a particular dimcat and ms3 version. Ideally, these are mentioned in the release of the action.
 
 dcml_corpus_workflow contains a manually triggered action that pulls the latest versions of the required components, deploys a new Docker image and releases a new version of the action (by [calling the commands in the YML file](https://stackoverflow.com/questions/64626463/deploy-docker-image-with-github-action)).
 
