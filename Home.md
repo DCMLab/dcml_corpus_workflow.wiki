@@ -1,0 +1,26 @@
+Welcome to the dcml_corpus_workflow wiki!
+
+# Planning
+
+## Goal: Static homepages for every repo
+
+Mechanism: 
+* the new "analysis workflow" is packaged together with the existing "annotation workflow", i.e. it becomes
+  part of the dcml_corpus_workflow action
+* have a trigger for running the analysis and trigger it every once in a while (cron job?)
+
+1. Pull the analysis notebooks from `data_reports`
+1. Set an environment variable to the repository path so that the notebooks can use it
+1. use `jupytext` to convert the notebook (.py or .md) to .ipynb
+1. use `jupyter nbconvert --execute --to html <notebook>.ipynb` to convert each notebook to HTML
+1. generate index page that links to the exported HTML files
+1. use the deploy-pages action to update the homepage
+
+## Docker container
+
+* installs dimcat (includes ms3 as a dependency)
+* we deploy a new docker image every time one of the components is updated:
+  * dimcat
+  * ms3
+  * data_reports
+
