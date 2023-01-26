@@ -24,7 +24,7 @@ Mechanism:
   * ms3
   * data_reports
 
-dcml_corpus_workflow contains a manually triggered action that pulls the latest versions of the required components, deploys a new Docker image and releases a new version of the action.
+dcml_corpus_workflow contains a manually triggered action that pulls the latest versions of the required components, deploys a new Docker image and releases a new version of the action (by [calling the commands in the YML file](https://stackoverflow.com/questions/64626463/deploy-docker-image-with-github-action)).
 
 workflow_deployment, when triggered, discovers the latest version of the dcml_corpus_workflow, pulls the YML files from `annotation_workflow_template`, overwrites the version number, and pushes them to the main branches of the repos listed in CorporaTable.csv. For testing purposes the action can be triggered on a side branch that has a shorter csv file.
 
