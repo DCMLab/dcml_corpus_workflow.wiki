@@ -2,6 +2,27 @@ Welcome to the dcml_corpus_workflow wiki!
 
 # Planning
 
+## When creating a release, include the repo's datapackage
+
+### Case 1: Creating a new release & rebuild the homepage
+
+* Before creating the release, we create the two assets to be included using the `ms3 transform` command:
+  * <repo_name>.zip
+  * <repo_name>.datapackage.json
+* update the version number in the `.zenodo.json` (if present)
+  * key `version`
+  * `related_identifiers` -> update those that start with `<repo_url>/tree/<version>` (no matter the value of `relation`)
+* update the key `version` in `CITATION.cff` (if present) which is in YAML format
+* create the release
+* (in the future: pass the path to the newly created datapackage to the analysis notebooks)
+
+### Case 2: Just rebuild the homepage
+
+* nothing changes for now
+* (in the future: as a default, DiMCAT will use the repo's datapackage from the latest release)
+
+# Done
+
 ## Goal: Static homepages for every repo
 
 Mechanism: 
