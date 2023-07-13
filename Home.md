@@ -15,7 +15,7 @@ Change in the architecture of the action: When a step uses the action, all that 
   * `review` (= check + compare + extract)
   * `transform`
   * ... <any>
-* `ms3 parameters` --> allow users to specify arbitrary parametrization strings, but provide defaults if not specified;
+* `ms3-parameters` --> allow users to specify arbitrary parametrization strings, but provide defaults if not specified;
   * e.g. `extract` comes with the default `-M -N -X -D`
   * if user specifies `-i` it overrides the outcome of the file discovery via `format`+ `files` (no discovery needed)
   * they should not be able to modify `-d` because it needs to points to the clone
@@ -24,12 +24,14 @@ Change in the architecture of the action: When a step uses the action, all that 
   * `all`
   * `modified-base` --> use `git merge-base main <branch-name>` to find the commit and see which `.mscx` files have changed
   * `modified-branch` --> specify a branch (default: `main`) to compare the current branch against in order to discover modified `.mscx` files
+  
 
 ### The ms3 command used in the end
 
 `ms3 <command>`
 * `-d` the cloned repository
 * `-i` (include) not passed by default, meaning that all files are parsed; comes with a regular expression (search, not match)
+* `ms3-parameters` specified by the user (or the default otherwise)
 
 
 
