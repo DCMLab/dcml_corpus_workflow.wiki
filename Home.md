@@ -2,6 +2,37 @@ Welcome to the dcml_corpus_workflow wiki!
 
 # Planning
 
+## Making the Docker action more versatile and flexible
+
+Idea: allow users to define the exact `ms3` commands & their arguments in their workflows
+
+Change in the architecture of the action: When a step uses the action, all that happens is pulling the image from the DockerHub and passing to it the parameters specified in the YAML step --> the binary receives the access token, clones the repo in its internal workspace, and does everything there. In other words, the docker image is self-contained and the action does not need to use any code external to the image.
+
+* `ms3-command` (right now takes a git event) will take a command
+  * `check`
+  * `compare`
+  * `extract`
+  * `review` (= check + compare + extract)
+  * `transform`
+  * ... <any>
+* `ms3 parameters` --> allow users to specify arbitrary parametrization strings, but provide defaults if not specified;
+  * e.g. `extract` comes with the default `-M -N -X -D`
+  * if user specifies `-i` it overrides the outcome of the file discovery via `format`+ `files` (no discovery needed)
+  * they should not be able to modify `-d` because it needs to points to the clone
+* `format`: defaults to "mscx" --> the file type that the `files` option uses for discovery of changed files (if specified)
+* `files`
+  * `all`
+  * `modified-base` --> use `git merge-base main <branch-name>` to find the commit and see which `.mscx` files have changed
+  * `modified-branch` --> specify a branch (default: `main`) to compare the current branch against in order to discover modified `.mscx` files
+
+### The ms3 command used in the end
+
+`ms3 <command>`
+* `-d` the cloned repository
+* `-i` (include) not passed by default, meaning that all files are parsed; comes with a regular expression (search, not match)
+
+
+
 ## When creating a release, include the repo's datapackage
 
 ### Case 1: Creating a new release & rebuild the homepage
